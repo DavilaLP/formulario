@@ -1,1 +1,53 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'leaflet/dist/leaflet.css';
+
+/* small helper to avoid page edge overflow when map is full width */
+body { overflow-x: hidden; }
+
+/* Page container and card to match screenshots */
+.container {
+	max-width: 960px;
+}
+
+.card {
+	border: 0;
+	border-radius: 4px;
+}
+
+.card.shadow-sm {
+	box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.card-body {
+	padding: 1.5rem;
+}
+
+.card-title {
+	font-size: 1.6rem;
+	margin-bottom: 1rem;
+}
+
+/* Form spacing similar to screenshots */
+.form-label {
+	font-weight: 500;
+}
+
+.form-control, .form-select {
+	border-radius: 2px;
+}
+
+.btn-primary {
+	background-color: #4da3ff;
+	border-color: #3b8ed9;
+}
+
+/* Ensure the contacto container aligns like the screenshots */
+.contacto-container {
+	max-width: 900px;
+	margin: 1.5rem auto;
+}
+
+/* Slight responsive tweak for small screens */
+@media (max-width: 576px) {
+	.contacto-container { padding: 0 0.75rem; }
+}
