@@ -1,13 +1,22 @@
 
 import { Routes } from '@angular/router';
-import { InicioComponent } from './inicio/inicio';
-import { NosotrosComponent } from './nosotros/nosotros';
-import { ServiciosComponent } from './servicios/servicios';
-import { ContactoComponent } from './contacto/contacto';
 
 export const routes: Routes = [
-	{ path: '', component: InicioComponent },
-	{ path: 'nosotros', component: NosotrosComponent },
-	{ path: 'servicios', component: ServiciosComponent },
-	{ path: 'contacto', component: ContactoComponent }
+  {
+    path: 'departamento',
+    loadChildren: () => import('./departamento/departamento.module').then(m => m.DepartamentoModule)
+  },
+  {
+    path: 'empleado',
+    loadChildren: () => import('./empleado/empleado.module').then(m => m.EmpleadoModule)
+  },
+  {
+    path: 'acerca-de',
+    loadChildren: () => import('./acerca-de/acerca-de.module').then(m => m.AcercaDeModule)
+  },
+  {
+    path: '',
+    redirectTo: 'empleado/list',
+    pathMatch: 'full'
+  }
 ];

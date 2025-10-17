@@ -1,0 +1,13 @@
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+.text-danger {
+  font-size: 0.8em;
+  margin-top: 5px;
+}

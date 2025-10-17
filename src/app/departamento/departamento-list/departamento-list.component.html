@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h2>Lista de Departamentos</h2>
+  
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Buscar por nombre..." [(ngModel)]="searchText">
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Ubicación</th>
+        <th>Presupuesto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let dept of departamentos | filtro: searchText:'nombre'">
+        <td>{{ dept.codigo }}</td>
+        <td>{{ dept.nombre | mayusculas }}</td>
+        <td>{{ dept.ubicacion }}</td>
+        <td>{{ dept.presupuesto | moneda }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

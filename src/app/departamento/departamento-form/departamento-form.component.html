@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h2>Registrar Departamento</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">Código</label>
+      <input type="text" class="form-control" formControlName="codigo">
+      <div *ngIf="form.get('codigo')?.errors?.['required'] && form.get('codigo')?.touched" class="text-danger">
+        El código es requerido
+      </div>
+      <div *ngIf="form.get('codigo')?.errors?.['pattern']" class="text-danger">
+        El código debe contener solo números
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" formControlName="nombre">
+      <div *ngIf="form.get('nombre')?.errors?.['required'] && form.get('nombre')?.touched" class="text-danger">
+        El nombre es requerido
+      </div>
+      <div *ngIf="form.get('nombre')?.errors?.['minlength']" class="text-danger">
+        El nombre debe tener al menos 3 caracteres
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Ubicación</label>
+      <input type="text" class="form-control" formControlName="ubicacion">
+      <div *ngIf="form.get('ubicacion')?.errors?.['required'] && form.get('ubicacion')?.touched" class="text-danger">
+        La ubicación es requerida
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Presupuesto</label>
+      <input type="number" class="form-control" formControlName="presupuesto">
+      <div *ngIf="form.get('presupuesto')?.errors?.['required'] && form.get('presupuesto')?.touched" class="text-danger">
+        El presupuesto es requerido
+      </div>
+      <div *ngIf="form.get('presupuesto')?.errors?.['min']" class="text-danger">
+        El presupuesto debe ser mayor a 0
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!form.valid">Guardar</button>
+  </form>
+</div>

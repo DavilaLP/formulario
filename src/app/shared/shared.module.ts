@@ -1,10 +1,22 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DesarrolladorMayusculaPipe } from '../desarrollador-mayuscula-pipe';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MayusculasPipe } from '../pipes/mayusculas.pipe';
 
 @NgModule({
-  // Standalone pipes should be imported, not declared or exported.
-  imports: [CommonModule, DesarrolladorMayusculaPipe],
-  exports: [DesarrolladorMayusculaPipe]
+  declarations: [
+    MayusculasPipe
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule
+  ],
+  exports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MayusculasPipe
+  ]
 })
 export class SharedModule {}
